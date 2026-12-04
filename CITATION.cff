@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying manuscript."
+title: "ROPAL: Row-Orthonormal Alignment to the Consensus for Anchor-Graph Multi-Modal Clustering"
+version: 0.1.0
+type: software
+authors:
+  - family-names: Gong
+    given-names: Zeliang
+    email: gong_zeliang@163.com
+    affiliation: "University of Electronic Science and Technology of China (UESTC), Chengdu, China"
+license: MIT
+repository-code: "https://github.com/Workload1/ROPAL"
+url: "https://github.com/Workload1/ROPAL"
+keywords:
+  - multi-view clustering
+  - multi-modal clustering
+  - anchor graph
+  - orthonormal alignment
+  - consensus representation
+abstract: >-
+  Reference implementation of ROPAL, a one-step anchor-graph multi-modal clustering method whose
+  per-modality alignment factor is constrained to have orthonormal rows, together with the free
+  least-squares alignment ablation arm, the configuration files that identify each reported cell,
+  and the evaluation plumbing used for the CCV rows of the paper.
