@@ -1,0 +1,29 @@
+{
+ "name": "NUSWIDEOBJ",
+ "format": "views",
+ "file": "data/NUSWIDEOBJ.mat",
+ "n": 30000,
+ "k": 31,
+ "views": [],
+ "preprocessing": "per-view mapstd (zero mean, unit variance, ddof=1)",
+ "source": "NUS-WIDE target subset",
+ "license": "Original provider terms; not redistributed here (see docs/DATASETS.md).",
+ "winners": {
+  "polar": {
+   "mult": 1.5,
+   "m": 46,
+   "lam": 1000000.0,
+   "iters": 15,
+   "init": "eye",
+   "expected_acc": 15.761333333333335
+  },
+  "ls": {
+   "mult": 1.0,
+   "m": 31,
+   "lam": 1000.0,
+   "iters": 15,
+   "init": "eye",
+   "expected_acc": 13.684
+  }
+ }
+}
