@@ -21,6 +21,7 @@ can be checked; it will be updated when the paper is published.
 | `solver/run_cell.py` | config-driven single-cell runner: loads `data/<name>.mat`, runs one alignment arm, prints the ten-readout ACC / NMI / Purity and the deviation from the reported value |
 | `solver/arms_wide.py` | the audited arm implementation (`polar` / `ls`, plus the coefficient-pinned `pf` variant) behind the arm comparison; same alternating updates as `run_cell` |
 | `solver/smvagc_sf.py` | preprocessing and metric helpers, plus a faithful Python port of the public SMVAGC-SF baseline |
+| `solver/soft_sweep.py` | soft-orthogonality family: interpolates the alignment factor between free LS (`w=0`) and strict polar (`w=1`); e.g. `python -m solver.soft_sweep --config configs/datasets/ccv.json --w 1` |
 | `metrics/ccv_grid.py` | 36-candidate CCV grid and ACC-only summary (`--manifest` / `--summarize`) |
 | `metrics/ccv_report.py` | strict evidence aggregator for the CCV replacement table |
 | `metrics/table_nmi_ari_report.py` | NMI / ARI / Purity companion-table generator (evidence tooling) |
