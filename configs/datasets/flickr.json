@@ -1,0 +1,32 @@
+{
+ "name": "flickr",
+ "format": "views",
+ "file": "data/flickr.mat",
+ "n": 12154,
+ "k": 6,
+ "views": [
+  100,
+  100
+ ],
+ "preprocessing": "per-view mapstd (zero mean, unit variance, ddof=1)",
+ "source": "MIRFLICKR-derived features (2 x 100-d)",
+ "license": "Original provider terms; not redistributed here (see docs/DATASETS.md).",
+ "winners": {
+  "polar": {
+   "mult": 1.0,
+   "m": 6,
+   "lam": 10.0,
+   "iters": 50,
+   "init": "rand",
+   "expected_acc": 58.6539410893533
+  },
+  "ls": {
+   "mult": 1.0,
+   "m": 6,
+   "lam": 10.0,
+   "iters": 50,
+   "init": "rand",
+   "expected_acc": 53.30673029455323
+  }
+ }
+}
