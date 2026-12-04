@@ -1,0 +1,119 @@
+ROPAL release_repo — local verification
+========================================================================
+timestamp : 2026-12-04 12:33:51
+host      : Windows 10
+python    : 3.11.15 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:12:53) [MSC v.1942 64 bit (AMD64)] (D:\anaconda3\envs\script\python.exe)
+numpy     : 2.4.6
+scipy     : 1.17.1
+sklearn   : 1.9.0
+cwd       : <repo>
+env       : OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+
+## 0. syntax / import check
+
+$ D:\anaconda3\envs\script\python.exe -m py_compile solver/run_cell.py solver/arms_wide.py solver/smvagc_sf.py metrics/ccv_grid.py metrics/ccv_report.py metrics/table_nmi_ari_report.py tests/test_ccv_gates.py tests/test_real_data.py
+# compiles every shipped module
+[exit code: 0]
+
+$ D:\anaconda3\envs\script\python.exe -c "import metrics.ccv_grid, metrics.ccv_report, metrics.table_nmi_ari_report, solver.run_cell, solver.arms_wide, solver.smvagc_sf; print('imports OK')"
+# imports every shipped module as a package
+imports OK
+[exit code: 0]
+
+## 1. no-fit grid/report regression
+
+$ D:\anaconda3\envs\script\python.exe tests/test_ccv_gates.py
+# synthetic; no data file, no network, no fitting
+{"status": "complete", "cells": 72, "best_polar": 31.0, "best_ls": 25.0, "margin": 6.0, "fixed_pairs": {"n": 5, "mean": 11.2, "sd": 5.890670590009257, "median": 10.0, "n_pos": 5, "n_neg": 0, "n_tie": 0}, "extended_pairs": {"n": 36, "mean": 10.166666666666666, "sd": 2.0354009783964297, "median": 10.0, "n_pos": 36, "n_neg": 0, "n_tie": 0}}
+summary 72/72 complete                                                   PASS
+pair_fixed n=5 and configs match frozen five                             PASS
+pair_extended n=36                                                       PASS
+selection by ACC not NMI (decoy wins)                                    PASS
+cell_name 1e6 spelling matches shell printf %g                           PASS
+{"status": "bad_cells", "n": 1, "examples": ["duplicate key ('polar', 1.0, 10.0, 15, 'eye')"]}
+extra key -> refused                                                     PASS
+{"status": "bad_cells", "n": 1, "examples": ["('ls', 1.0, 10.0, 15, 'eye'): metric NMI not finite"]}
+NaN metric -> refused                                                    PASS
+{"status": "incomplete", "missing": 1, "extra": 0, "missing_examples": ["('ls', 1.0, 10.0, 15, 'eye')"], "extra_examples": []}
+missing cell -> refused                                                  PASS
+MATLAB fraction 0.566907 -> display 56.69                                PASS
+LMVSC selected by ACC (56.69) not NMI                                    PASS
+CCV main columns all present                                             PASS
+four-published strongest excludes SVD                                    PASS
+render_md works                                                          PASS
+m2 winner selected by ACC_raw, not rounded display (0.50004 wins)        PASS
+exact raw tie recorded with deterministic config-key choice              PASS
+candidate key set mismatch -> refused                                    PASS
+missing SVD-KM column -> refused                                         PASS
+unverified smvsc module -> refused                                       PASS
+wrong dataset -> refused                                                 PASS
+short candidate rows -> refused                                          PASS
+duplicate config -> refused                                              PASS
+raw +0.004 counts ahead (margin prints 0.00)                             PASS
+raw -0.004 counts behind (margin prints 0.00)                            PASS
+tie counted separately (margin=0 -> n_tie, not behind)                   PASS
+
+SELFTEST PASS
+[exit code: 0]
+
+## 2. real-data check on the shipped CCV sample
+
+$ D:\anaconda3\envs\script\python.exe tests/test_real_data.py
+# runs both CCV cells through solver.run_cell and compares ACC
+$ D:\anaconda3\envs\script\python.exe -m solver.run_cell --config configs\datasets\ccv.json --arm polar
+dataset   : CCV  (n=6773, k=20, V=3)
+config    : arm=polar  m/k=1.00 (m=20)  lambda=10  sweeps=50  init=rand
+data      : <repo>\data\CCV.mat
+loaded    : n=6773  V=3  dims=[20, 20, 20]
+per-seed  : 23.9037 24.3910 23.9037 23.5346 24.1400 23.8151 23.8594 25.1292 24.3024 23.8299
+ACC       : mean 24.080909   sd 0.4461   min 23.5346   max 25.1292
+NMI       : 19.4105      Purity: 26.7946
+expected  : 24.080909   (difference +0.000000, tolerance 0.050)
+elapsed   : 10.2 s
+CCV polar ACC vs 24.080909 (tol 0.05)                      PASS
+$ D:\anaconda3\envs\script\python.exe -m solver.run_cell --config configs\datasets\ccv.json --arm ls
+dataset   : CCV  (n=6773, k=20, V=3)
+config    : arm=ls  m/k=1.00 (m=20)  lambda=0.1  sweeps=15  init=eye
+data      : <repo>\data\CCV.mat
+loaded    : n=6773  V=3  dims=[20, 20, 20]
+per-seed  : 20.4045 20.3307 20.4341 20.4488 20.4488 20.3898 20.3603 20.4045 20.3898 20.4341
+ACC       : mean 20.404547   sd 0.0388   min 20.3307   max 20.4488
+NMI       : 15.6992      Purity: 23.0695
+expected  : 20.404547   (difference +0.000000, tolerance 0.050)
+elapsed   : 6.2 s
+CCV ls    ACC vs 20.404547 (tol 0.05)                      PASS
+
+REALDATA PASS
+[exit code: 0]
+
+## 3. the two CCV cells, run directly
+
+$ D:\anaconda3\envs\script\python.exe -m solver.run_cell --config configs/datasets/ccv.json --arm polar
+dataset   : CCV  (n=6773, k=20, V=3)
+config    : arm=polar  m/k=1.00 (m=20)  lambda=10  sweeps=50  init=rand
+data      : <repo>\data\CCV.mat
+loaded    : n=6773  V=3  dims=[20, 20, 20]
+per-seed  : 23.9037 24.3910 23.9037 23.5346 24.1400 23.8151 23.8594 25.1292 24.3024 23.8299
+ACC       : mean 24.080909   sd 0.4461   min 23.5346   max 25.1292
+NMI       : 19.4105      Purity: 26.7946
+expected  : 24.080909   (difference +0.000000, tolerance 0.050)
+elapsed   : 9.7 s
+[exit code: 0]
+
+$ D:\anaconda3\envs\script\python.exe -m solver.run_cell --config configs/datasets/ccv.json --arm ls
+dataset   : CCV  (n=6773, k=20, V=3)
+config    : arm=ls  m/k=1.00 (m=20)  lambda=0.1  sweeps=15  init=eye
+data      : <repo>\data\CCV.mat
+loaded    : n=6773  V=3  dims=[20, 20, 20]
+per-seed  : 20.4045 20.3307 20.4341 20.4488 20.4488 20.3898 20.3603 20.4045 20.3898 20.4341
+ACC       : mean 20.404547   sd 0.0388   min 20.3307   max 20.4488
+NMI       : 15.6992      Purity: 23.0695
+expected  : 20.404547   (difference +0.000000, tolerance 0.050)
+elapsed   : 5.9 s
+[exit code: 0]
+
+## summary
+
+commands run   : 6
+non-zero exits : 0
+overall        : PASS
