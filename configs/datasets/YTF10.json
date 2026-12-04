@@ -1,0 +1,34 @@
+{
+ "name": "YTF10",
+ "format": "views",
+ "file": "data/YTF10.mat",
+ "n": 38654,
+ "k": 10,
+ "views": [
+  944,
+  576,
+  512,
+  640
+ ],
+ "preprocessing": "per-view mapstd (zero mean, unit variance, ddof=1)",
+ "source": "YouTube Faces subset, 10 classes",
+ "license": "Original provider terms; not redistributed here (see docs/DATASETS.md).",
+ "winners": {
+  "polar": {
+   "mult": 1.5,
+   "m": 15,
+   "lam": 1000.0,
+   "iters": 50,
+   "init": "eye",
+   "expected_acc": 87.79945154447147
+  },
+  "ls": {
+   "mult": 1.5,
+   "m": 15,
+   "lam": 100.0,
+   "iters": 50,
+   "init": "eye",
+   "expected_acc": 80.28017798934133
+  }
+ }
+}
