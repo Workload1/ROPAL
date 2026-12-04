@@ -75,27 +75,6 @@ python -m solver.arms_wide --data data/CCV.mat --format cell --arm polar \
 python solver/smvagc_sf.py --data data/YTF10.mat
 ```
 
-## Determinism
-
-See the determinism table in the [README](../README.md#determinism). In short: no shuffling, fixed
-anchor seed (`0`), fixed consensus initialisation generator (`7`), readout seeds `0..9`, single-thread
-linear algebra. A configuration plus this code and that thread setting determines the value.
-
-## Scope
-
-- **Verified end to end here:** the two CCV cells in section 2, and the grid/report regression in
-  section 1. `verification/local_run.txt` records the exact commands, environment and output.
-- **Not verified here:** the seven benchmark cells. Their configs record the evaluated configuration
-  and the accuracy reported in the paper, but the seven feature exports are not redistributed (see
-  [`DATASETS.md`](DATASETS.md)), and replaying a stored seven-dataset cell with the current code is
-  sensitive to the feature export and to the clustering-library version. The manuscript states this
-  sensitivity explicitly; the configs are the record of what was evaluated, not a guarantee of
-  bit-level replay.
-- **Evidence tooling, not a standalone reproduction path:** `metrics/ccv_grid.py`,
-  `metrics/ccv_report.py` and `metrics/table_nmi_ari_report.py` are the scripts used to freeze the
-  CCV candidate grid and to build the evidence tables. They expect run directories / baseline TSVs
-  produced by the author's pipeline, which are not redistributed; they are included for transparency.
-
 ## 4. Platform sensitivity of two cells (read this before re-running the full table)
 
 Two steps of the solver are **not unique** when an intermediate matrix is rank deficient, and the
@@ -142,8 +121,8 @@ Re-running on a different stack reproduces them to `1e-4` in most cells but can 
 numerical stack or load the archived anchor/initial state; if you are comparing methods on your own
 data, the drift is far below the differences the paper reports and does not change any ranking.
 **Archived checkpoints.** The two non-unique states for the affected cells are shipped under
-[`verification/checkpoints/`](../verification/checkpoints/README.md) together with their SHA256
-digests and the replay recipe. Loading them reproduces the archived ten per-seed values exactly
+[`verification/checkpoints/`](../verification/checkpoints/README.md) together with the replay recipe.
+Loading them reproduces the archived ten per-seed values exactly
 (`iaprtc12/polar 49.013367281986`, `YTF10/ls 80.28017798934133`); see that README for the steps.
 
 ## 5. Soft-family sweep
@@ -220,3 +199,23 @@ the peak reproduces in both Linux stacks. This point is not on the coarse `gamma
 which is why a `w`-uniform grid finds it and the older `gamma`-uniform grid did not. Any claim about
 an interior optimum has to name the grid it was found on.
 
+## Determinism
+
+See the determinism table in the [README](../README.md#determinism). In short: no shuffling, fixed
+anchor seed (`0`), fixed consensus initialisation generator (`7`), readout seeds `0..9`, single-thread
+linear algebra. A configuration plus this code and that thread setting determines the value.
+
+## Scope
+
+- **Verified end to end here:** the two CCV cells in section 2, and the grid/report regression in
+  section 1. `verification/local_run.txt` records the exact commands, environment and output.
+- **Not verified here:** the seven benchmark cells. Their configs record the evaluated configuration
+  and the accuracy reported in the paper, but the seven feature exports are not redistributed (see
+  [`DATASETS.md`](DATASETS.md)), and replaying a stored seven-dataset cell with the current code is
+  sensitive to the feature export and to the clustering-library version. The manuscript states this
+  sensitivity explicitly; the configs are the record of what was evaluated, not a guarantee of
+  bit-level replay.
+- **Evidence tooling, not a standalone reproduction path:** `metrics/ccv_grid.py`,
+  `metrics/ccv_report.py` and `metrics/table_nmi_ari_report.py` are the scripts used to freeze the
+  CCV candidate grid and to build the evidence tables. They expect run directories / baseline TSVs
+  produced by the author's pipeline, which are not redistributed; they are included for transparency.
