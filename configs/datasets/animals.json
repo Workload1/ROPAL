@@ -1,0 +1,32 @@
+{
+ "name": "animals",
+ "format": "views",
+ "file": "data/animals.mat",
+ "n": 10158,
+ "k": 50,
+ "views": [
+  4096,
+  4096
+ ],
+ "preprocessing": "per-view mapstd (zero mean, unit variance, ddof=1)",
+ "source": "AwA animals derived feature set",
+ "license": "Original provider terms; not redistributed here (see docs/DATASETS.md).",
+ "winners": {
+  "polar": {
+   "mult": 1.0,
+   "m": 50,
+   "lam": 1000.0,
+   "iters": 15,
+   "init": "eye",
+   "expected_acc": 64.14943886591848
+  },
+  "ls": {
+   "mult": 1.5,
+   "m": 75,
+   "lam": 1000.0,
+   "iters": 15,
+   "init": "eye",
+   "expected_acc": 63.38354006694232
+  }
+ }
+}
