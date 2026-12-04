@@ -1,0 +1,32 @@
+{
+ "name": "iaprtc12",
+ "format": "views",
+ "file": "data/iaprtc12.mat",
+ "n": 7855,
+ "k": 6,
+ "views": [
+  100,
+  100
+ ],
+ "preprocessing": "per-view mapstd (zero mean, unit variance, ddof=1)",
+ "source": "IAPR TC-12 benchmark (image + text views)",
+ "license": "Original provider terms; not redistributed here (see docs/DATASETS.md).",
+ "winners": {
+  "polar": {
+   "mult": 8.0,
+   "m": 48,
+   "lam": 10.0,
+   "iters": 50,
+   "init": "rand",
+   "expected_acc": 49.013367281986
+  },
+  "ls": {
+   "mult": 8.0,
+   "m": 48,
+   "lam": 10.0,
+   "iters": 50,
+   "init": "rand",
+   "expected_acc": 44.31572246976448
+  }
+ }
+}
