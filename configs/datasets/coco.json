@@ -1,0 +1,29 @@
+{
+ "name": "coco",
+ "format": "views",
+ "file": "data/coco.mat",
+ "n": 28435,
+ "k": 79,
+ "views": [],
+ "preprocessing": "per-view mapstd (zero mean, unit variance, ddof=1)",
+ "source": "MS-COCO subset; archived (replaced by CCV in the main tables)",
+ "license": "Original provider terms; not redistributed here (see docs/DATASETS.md).",
+ "winners": {
+  "polar": {
+   "mult": 3.0,
+   "m": 237,
+   "lam": 10.0,
+   "iters": 15,
+   "init": "rand",
+   "expected_acc": 64.1276595744681
+  },
+  "ls": {
+   "mult": 3.0,
+   "m": 237,
+   "lam": 10.0,
+   "iters": 15,
+   "init": "rand",
+   "expected_acc": 64.88728679444347
+  }
+ }
+}
